@@ -1,0 +1,29 @@
+# Local only
+plan/
+archive/
+logs/
+.venv/
+__pycache__/
+.DS_Store
+
+# Data (download separately, see README)
+Uganda/
+dataset/
+*.rar
+
+# Training outputs: keep only the final model and its test report
+runs/*
+!runs/baseline/
+runs/baseline/*
+!runs/baseline/weights/
+runs/baseline/weights/*
+!runs/baseline/weights/best.pt
+!runs/baseline_test/
+runs/baseline_test/*
+!runs/baseline_test/eval_test.md
+
+# Starting weights that Ultralytics downloads
+yolo11*.pt
+
+# Datasheet for data this project does not use
+DATASHEET_FOR_MALARIA_DATASETS-GHANA.pdf
