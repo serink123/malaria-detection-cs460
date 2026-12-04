@@ -4,6 +4,13 @@ A YOLO model that finds malaria-related objects in microscope photos of thin blo
 
 > This is a research experiment, not a medical tool. Its predictions must be checked by a person.
 
+## See it in action
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/serink123/malaria-detection-cs460/blob/main/colab_demo.ipynb)
+
+The notebook loads the trained model, shows the test-set scores and draws its predictions on 6 sample photos,
+next to the microscopists' labels. In Colab, choose **Runtime → Run all** (about 2 minutes, no GPU needed, no retraining).
+
 ## Data used
 
 The model was trained on the **Uganda thin-smear images** (`Thin_Uganda`) from the
