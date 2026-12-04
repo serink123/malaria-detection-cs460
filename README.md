@@ -4,6 +4,34 @@ A YOLO model that finds malaria-related objects in microscope photos of thin blo
 
 > This is a research experiment, not a medical tool. Its predictions must be checked by a person.
 
+## Data used
+
+The model was trained on the **Uganda thin-smear images** (`Thin_Uganda`) from the
+[Lacuna Malaria Datasets](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/VEADSE)
+by the Makerere AI Lab (Makerere University), published on Harvard Dataverse under CC BY 4.0
+(DOI [10.7910/DVN/VEADSE](https://doi.org/10.7910/DVN/VEADSE)). The 1,003 photos were taken with smartphones
+on a microscope at Kiruddu National Referral Hospital and labelled by the hospital's microscopists.
+See `DATASHEET_FOR_MALARIA_DATASETS-UGANDA.pdf`.
+
+The Lacuna collection has four parts. Only the first one is used:
+
+| Part | Smear | Used? |
+|---|---|---|
+| `Thin_Uganda` | thin | **Yes** |
+| `Thick_Ghana` | thick | No |
+| `Thin_Images_Ghana` | thin | No |
+
+There are no thick-smear images from Uganda. The other two parts were left out for these reasons:
+
+- **Thick smears (Ghana) are a different kind of slide.** A thick smear is a thick drop of blood in which
+  the red cells are destroyed (lysed) on purpose, so parasites and white cells lie on an open background.
+  There are no intact red cells, so the main class here, *Parasitized cell* (a red cell with a parasite inside),
+  cannot exist in those images. Mixing the two would teach the model two incompatible pictures of
+  "what a parasite looks like". Thick smears would need their own model.
+- **Thin smears (Ghana) are labelled differently.** Their boxes go around the parasite only, not around the
+  whole infected cell as in the Uganda labels, so the two sets of labels disagree. Their gametocyte labels
+  also looked unreliable.
+
 ## What the model detects
 
 | ID | Class |
@@ -39,6 +67,8 @@ Uganda/Thin_Uganda/       original data
 splits/                   which photos are in train / val / test (made by split_dataset.py)
 dataset/                  the YOLO-ready dataset used for training, 4 class IDs (made by build_dataset.py)
 scripts/                  all code (see "Train it yourself" for the order)
+samples/                  6 test photos with labels, used by colab_demo.ipynb
+colab_demo.ipynb          shows the results and predictions in Google Colab, without retraining
 runs/
   baseline/weights/best.pt  the final model
   baseline_test/            final test-set report (eval_test.md)
@@ -60,8 +90,9 @@ pip install -r requirements.txt
 
 ### 2. Get the data
 
-The photos come from the Lacuna Malaria dataset (Uganda, thin smears); see `DATASHEET_FOR_MALARIA_DATASETS-UGANDA.pdf`.
-They are too large for this repository. Put them here:
+Download `Thin_Uganda.rar` (about 730 MB) from the
+[Lacuna Malaria Datasets page](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/VEADSE)
+and extract it into `Uganda/`. The photos are too large for this repository. They must end up here:
 
 ```
 Uganda/Thin_Uganda/images/*.jpg
